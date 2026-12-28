@@ -1,0 +1,129 @@
+.about-section {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    padding: 70px 6%;
+    overflow: hidden;
+    background: #fffdf9;
+    direction: ltr;
+  }
+  
+  .about-image {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(53, 23, 13, 0.16);
+  }
+  
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .about-year {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    background: rgba(53, 23, 13, 0.9);
+    color: #ffffff;
+    direction: rtl;
+  }
+  
+  .about-year strong {
+    display: block;
+    color: #d6a84b;
+    font-size: 24px;
+  }
+  
+  .about-year span {
+    font-size: 13px;
+  }
+  
+  .about-content {
+    width: 100%;
+    min-width: 0;
+    direction: rtl;
+    text-align: right;
+  }
+  
+  .section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #a87921;
+    font-size: 15px;
+    font-weight: bold;
+  }
+  
+  .about-content h2 {
+    margin-bottom: 20px;
+    color: #35170d;
+    font-size: 38px;
+    line-height: 1.4;
+  }
+  
+  .about-content p {
+    margin-bottom: 14px;
+    color: #765f55;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  
+  .about-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+  }
+  
+  .about-values div {
+    padding: 17px 8px;
+    border: 1px solid #e7d8ca;
+    border-radius: 12px;
+    background: #f8f1e8;
+    text-align: center;
+  }
+  
+  .about-values strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #6c2c2f;
+    font-size: 19px;
+  }
+  
+  .about-values span {
+    color: #765f55;
+    font-size: 12px;
+  }
+  
+  @media (max-width: 650px) {
+    .about-section {
+      grid-template-columns: 1fr;
+      padding: 55px 5%;
+    }
+  
+    .about-image {
+      height: 390px;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .about-image {
+      height: 300px;
+    }
+  
+    .about-content h2 {
+      font-size: 30px;
+    }
+  
+    .about-values {
+      grid-template-columns: 1fr;
+    }
+  }

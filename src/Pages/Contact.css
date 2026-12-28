@@ -1,0 +1,36 @@
+.contact-section {
+    width: 100%;
+    padding: 70px 6%;
+    background: #fffdf9;
+    text-align: center;
+    direction: rtl;
+  }
+  
+  .contact-section h2 {
+    font-size: 36px;
+    color: #35170d;
+    margin-bottom: 15px;
+  }
+  
+  .contact-section > p {
+    color: #6c5a52;
+    font-size: 17px;
+    margin-bottom: 35px;
+  }
+  
+  .contact-info {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .contact-info p {
+    background: #f7f1eb;
+    padding: 18px 25px;
+    border-radius: 12px;
+    color: #35170d;
+    min-width: 190px;
+  }
