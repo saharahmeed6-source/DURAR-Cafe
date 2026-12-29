@@ -1,0 +1,257 @@
+.admin-dashboard {
+  direction: rtl;
+  min-height: 100vh;
+  padding: 35px 5% 90px;
+  background: #f5f0e9;
+  color: #4b3025;
+  font-family: inherit;
+}
+
+.admin-dashboard * {
+  box-sizing: border-box;
+}
+
+/* رأس لوحة التحكم */
+
+.admin-header {
+  background: linear-gradient(135deg, #3e2723, #795548);
+  color: white;
+  padding: 35px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px #00000015;
+}
+
+.admin-header h1 {
+  color: white;
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.admin-header p {
+  color: #e7d4bf;
+  margin: 0;
+  font-size: 16px;
+}
+
+/* البطاقات الإحصائية */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  border-top: 4px solid #a67c52;
+  box-shadow: 0 5px 20px #0000000a;
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h3 {
+  font-size: 16px;
+  color: #795548;
+  margin: 0 0 15px;
+}
+
+.stat-card strong {
+  font-size: 36px;
+  color: #4b3025;
+}
+
+/* نموذج إضافة وتعديل المنتجات */
+
+.admin-form-section,
+.admin-products {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px #0000000a;
+}
+
+.admin-dashboard h2 {
+  font-size: 23px;
+  margin: 0 0 25px;
+  color: #4b3025;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.admin-dashboard input,
+.admin-dashboard textarea,
+.admin-dashboard select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dfd3c6;
+  border-radius: 10px;
+  background: #fcfaf7;
+  font-size: 15px;
+  font-family: inherit;
+  color: #4b3025;
+  outline: none;
+  transition: 0.3s;
+}
+
+.admin-dashboard input:focus,
+.admin-dashboard textarea:focus,
+.admin-dashboard select:focus {
+  border-color: #a67c52;
+  box-shadow: 0 0 0 3px #a67c521a;
+}
+
+.admin-dashboard textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+/* الأزرار */
+
+.admin-dashboard button {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-dashboard button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.save-btn {
+  background: #795548;
+  color: white;
+  grid-column: 1 / -1;
+}
+
+.cancel-btn {
+  background: #eeeeee;
+  color: #555555;
+  grid-column: 1 / -1;
+}
+
+.edit-btn {
+  background: #f5e8d0;
+  color: #946624;
+  margin: 4px;
+}
+
+.delete-btn {
+  background: #fbe6e6;
+  color: #b83232;
+  margin: 4px;
+}
+
+/* رسائل العمليات */
+
+.admin-message {
+  background: #fff8e8;
+  color: #795548;
+  border-right: 4px solid #a67c52;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+/* البحث */
+
+.admin-search {
+  margin-bottom: 22px;
+}
+
+/* جدول المنتجات */
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.admin-table th {
+  background: #4b3025;
+  color: white;
+  padding: 17px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #eee5dc;
+  font-size: 14px;
+}
+
+.admin-table tbody tr:nth-child(even) {
+  background: #fcfaf7;
+}
+
+.admin-table tbody tr:hover {
+  background: #f3ebe0;
+}
+
+.admin-table td img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #eee5dc;
+}
+
+/* توافق التصميم مع الجوال */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 20px 15px 80px;
+  }
+
+  .admin-header {
+    padding: 22px;
+  }
+
+  .admin-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-section,
+  .admin-products {
+    padding: 18px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+}

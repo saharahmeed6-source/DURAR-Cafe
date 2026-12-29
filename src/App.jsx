@@ -6,11 +6,13 @@ import Navbar from "./components/Navbar";
 import Products from "./components/Products";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import AdminDashboard from "./Components/AdminDashboard";
 import "./App.css";
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [favorites, setFavorites] = useState([]);
+  const [showAdmin, setShowAdmin] = useState(false);
 
   const addToCart = (product) => {
     setCartItems((currentItems) => {
@@ -57,12 +59,40 @@ function App() {
     0
   );
 
+  if (showAdmin) {
+    return (
+      <div className="app">
+        <button
+          className="admin-toggle-btn"
+          onClick={() => {
+            setShowAdmin(false);
+            window.scrollTo(0, 0);
+          }}
+        >
+          العودة إلى الموقع
+        </button>
+
+        <AdminDashboard />
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       <Navbar
         cartCount={cartCount}
         favoritesCount={favorites.length}
       />
+
+      <button
+        className="admin-toggle-btn"
+        onClick={() => {
+          setShowAdmin(true);
+          window.scrollTo(0, 0);
+        }}
+      >
+        ⚙️ لوحة التحكم
+      </button>
 
       <main>
         <Home />
@@ -87,7 +117,7 @@ function App() {
                   <div>
                     <h3>{product.name}</h3>
                     <strong>
-                      {product.price.toLocaleString("en-US")} ريال
+                      {Number(product.price).toLocaleString("en-US")} ريال
                     </strong>
                   </div>
 
