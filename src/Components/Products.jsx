@@ -1,5 +1,4 @@
-import { useState } from "react";
-import products from "../data/products";
+import { useState, useEffect } from "react";
 import "./Products.css";
 
 function Products({
@@ -7,8 +6,37 @@ function Products({
   favorites = [],
   onToggleFavorite,
 }) {
+  const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("الكل");
   const [searchText, setSearchText] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("http://localhost/durar-api/products.php")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to load products");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        const formattedProducts = data.map((product) => ({
+          ...product,
+          id: Number(product.id),
+          price: Number(product.price),
+          stock: Number(product.stock),
+        }));
+
+        setProducts(formattedProducts);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setError("تعذر تحميل المنتجات، يرجى المحاولة مرة أخرى");
+        setLoading(false);
+      });
+  }, []);
 
   const categories = [
     "الكل",
@@ -26,7 +54,7 @@ function Products({
 
     const matchesSearch =
       product.name.includes(searchText) ||
-      product.description.includes(searchText);
+      (product.description || "").includes(searchText);
 
     return matchesCategory && matchesSearch;
   });
@@ -68,6 +96,18 @@ function Products({
         </div>
       </div>
 
+      {loading && (
+        <div className="no-products">
+          جاري تحميل المنتجات...
+        </div>
+      )}
+
+      {error && (
+        <div className="no-products">
+          {error}
+        </div>
+      )}
+
       <div className="products-grid">
         {filteredProducts.map((product) => {
           const isFavorite = favorites.some(
@@ -86,10 +126,9 @@ function Products({
                   }`}
                   onClick={() => onToggleFavorite(product)}
                 >
-                  
-                  <span>{isFavorite ? "\u2665" : "\u2661"}</span>
-
-                  
+                  <span>
+                    {isFavorite ? "\u2665" : "\u2661"}
+                  </span>
                 </button>
               </div>
 
@@ -121,7 +160,7 @@ function Products({
         })}
       </div>
 
-      {filteredProducts.length === 0 && (
+      {!loading && !error && filteredProducts.length === 0 && (
         <div className="no-products">
           لا توجد منتجات مطابقة للبحث
         </div>
