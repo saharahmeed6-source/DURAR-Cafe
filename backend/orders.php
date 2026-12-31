@@ -99,6 +99,7 @@ try {
         'order' => ['id' => $orderId, 'total' => $total, 'status' => 'pending'],
     ], 201);
 } catch (Throwable $e) {
+    error_log('DURAR order error: ' . $e->getMessage());
     $conn->rollback();
     fail('تعذر إنشاء الطلب، حاول مرة أخرى', 500);
 }

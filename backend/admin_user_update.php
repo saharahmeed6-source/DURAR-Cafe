@@ -33,6 +33,6 @@ if ($existing['role'] === 'admin' && $role === 'customer') {
 $stmt = $conn->prepare('UPDATE users SET name = ?, email = ?, role = ? WHERE id = ?');
 $stmt->bind_param('sssi', $name, $email, $role, $id);
 if (!$stmt->execute()) {
-    fail($conn->errno === 1062 ? 'هذا البريد مستخدم من حساب آخر' : 'تعذر تعديل المستخدم', $conn->errno === 1062 ? 409 : 500);
+    fail($stmt->errno === 1062 ? 'هذا البريد مستخدم من حساب آخر' : 'تعذر تعديل المستخدم', $stmt->errno === 1062 ? 409 : 500);
 }
 respond(['success' => true, 'message' => 'تم تعديل المستخدم']);

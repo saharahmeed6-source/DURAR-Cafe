@@ -25,7 +25,7 @@ $stmt = $conn->prepare("INSERT INTO users (name, email, password_hash, role) VAL
 $stmt->bind_param('sss', $name, $email, $hash);
 
 if (!$stmt->execute()) {
-    if ($conn->errno === 1062) {
+    if ($stmt->errno === 1062) {
         fail('هذا البريد مسجل مسبقاً، سجل الدخول بدلاً من ذلك', 409);
     }
     fail('تعذر إنشاء الحساب', 500);

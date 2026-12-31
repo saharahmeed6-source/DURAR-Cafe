@@ -6,6 +6,8 @@
 --   الزبون:  customer@durar.local / customer123
 -- كلمات المرور مخزنة مجزأة بـ password_hash (bcrypt) وليست نصاً صريحاً.
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS durar_cafe
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE durar_cafe;
@@ -90,8 +92,8 @@ CREATE TABLE order_items (
 ) ENGINE=InnoDB;
 
 INSERT INTO users (id, name, email, password_hash, role) VALUES
-(1, 'مدير درر', 'admin@durar.local', '$2b$10$dyxOOHb1ezaSLWS21eQERu94RAI6IAxWU.3JV2duH2LSHEHNqDjLm', 'admin'),
-(2, 'زبون تجريبي', 'customer@durar.local', '$2b$10$HzF7ks/W2xZk3wdi2FX0O.537QIY66Vs7ntC0FRlPc0xIqORCppAO', 'customer');
+(1, 'مدير درر', 'admin@durar.local', '$2y$10$UEyKgDvZbI/Ec/ZlbymyR.V0ARIx994UGCJPIOJ69PXggr8sZjbyG', 'admin'),
+(2, 'زبون تجريبي', 'customer@durar.local', '$2y$10$tfwGEM20fm2SKiycqJ43Q.SqGF9MjRRwIx7tThHzr9MM5NiRRPOwK', 'customer');
 
 INSERT INTO categories (id, name) VALUES
 (1, 'المشروبات الساخنة'),

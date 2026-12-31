@@ -40,8 +40,10 @@ try {
         );
         $stmt->bind_param('i', $orderId);
         $stmt->execute();
+        $orderItems = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
         $restore = $conn->prepare('UPDATE products SET stock = stock + ? WHERE id = ?');
-        foreach ($stmt->get_result()->fetch_all(MYSQLI_ASSOC) as $item) {
+        foreach ($orderItems as $item) {
             $quantity = (int) $item['quantity'];
             $productId = (int) $item['product_id'];
             $restore->bind_param('ii', $quantity, $productId);
@@ -54,6 +56,7 @@ try {
     $conn->commit();
     respond(['success' => true, 'message' => 'تم تحديث حالة الطلب']);
 } catch (Throwable $e) {
+    error_log('DURAR order error: ' . $e->getMessage());
     $conn->rollback();
     fail('تعذر تحديث حالة الطلب', 500);
 }

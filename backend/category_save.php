@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $conn->prepare('INSERT INTO categories (name) VALUES (?)');
     $stmt->bind_param('s', $name);
     if (!$stmt->execute()) {
-        fail($conn->errno === 1062 ? 'هذا التصنيف موجود مسبقاً' : 'تعذر إضافة التصنيف', $conn->errno === 1062 ? 409 : 500);
+        fail($stmt->errno === 1062 ? 'هذا التصنيف موجود مسبقاً' : 'تعذر إضافة التصنيف', $stmt->errno === 1062 ? 409 : 500);
     }
     respond(['success' => true, 'message' => 'تمت إضافة التصنيف', 'id' => (int) $conn->insert_id], 201);
 }
@@ -27,6 +27,6 @@ if (!$id) {
 $stmt = $conn->prepare('UPDATE categories SET name = ? WHERE id = ?');
 $stmt->bind_param('si', $name, $id);
 if (!$stmt->execute()) {
-    fail($conn->errno === 1062 ? 'هذا التصنيف موجود مسبقاً' : 'تعذر تعديل التصنيف', $conn->errno === 1062 ? 409 : 500);
+    fail($stmt->errno === 1062 ? 'هذا التصنيف موجود مسبقاً' : 'تعذر تعديل التصنيف', $stmt->errno === 1062 ? 409 : 500);
 }
 respond(['success' => true, 'message' => 'تم تعديل التصنيف']);
