@@ -7,8 +7,8 @@ import "./Contact.css";
   
         <div className="contact-info">
           <p>📍 صنعاء - اليمن</p>
-          <p>📞 777 000 000</p>
-          <p>✉️ durarcoffee@gmail.com</p>
+          <p>📞 <a href="tel:+967777000000">777 000 000</a></p>
+          <p>✉️ <a href="mailto:durarcoffee@gmail.com">durarcoffee@gmail.com</a></p>
         </div>
       </section>
     );
