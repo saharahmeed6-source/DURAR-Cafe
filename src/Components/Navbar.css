@@ -190,3 +190,37 @@
       padding: 0 14px;
     }
   }
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: rtl;
+}
+.user-chip {
+  color: #35170d;
+  background: #f8f1e8;
+  border: 1px solid #e7ddd5;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.nav-admin-btn,
+.nav-logout-btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.nav-admin-btn { background: #a87921; color: #fff; }
+.nav-admin-btn:hover { background: #b77a16; }
+.nav-logout-btn { background: #6c2c2f; color: #fff; }
+.nav-logout-btn:hover { background: #35170d; }
+@media (max-width: 760px) {
+  .user-chip { display: none; }
+  .navbar-actions { gap: 10px; }
+  .nav-admin-btn, .nav-logout-btn { padding: 8px 10px; font-size: 13px; }
+}

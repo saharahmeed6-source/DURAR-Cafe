@@ -101,3 +101,86 @@ main {
     font-size: 13px;
   }
 }
+
+.app-notice {
+  position: fixed;
+  bottom: 28px;
+  right: 50%;
+  transform: translateX(50%);
+  z-index: 3000;
+  max-width: min(92vw, 560px);
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: #35170d;
+  color: #fffdf9;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(53, 23, 13, 0.3);
+}
+.inline-login {
+  border: none;
+  background: #4a1f0e;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.quantity-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+.quantity-controls button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+}
+.quantity-controls span { font-weight: 900; color: #35170d; min-width: 22px; text-align: center; }
+.cart-summary {
+  max-width: 900px;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #f8f1e8;
+  border: 1px solid #e7ddd5;
+  border-radius: 15px;
+  color: #35170d;
+  font-size: 18px;
+}
+.checkout-btn {
+  border: none;
+  background: #4a1f0e;
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 16px;
+}
+.checkout-btn:hover:not(:disabled) { background: #713519; }
+.checkout-btn:disabled { opacity: 0.6; cursor: wait; }
+.order-card { align-items: flex-start; }
+.order-meta { color: #765f55; font-size: 13px; margin-bottom: 8px; }
+.order-items { list-style: none; color: #4b3025; line-height: 1.9; margin-bottom: 8px; }
+.order-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex: 0 0 auto !important; }
+.order-status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  background: #f5e8d0;
+  color: #713519;
+}
+.status-preparing { background: #f5e8d0; color: #713519; }
+.status-completed { background: #e3f0dc; color: #38602a; }
+.status-cancelled { background: #fbe6e6; color: #6c2c2f; }
+@media (max-width: 640px) {
+  .saved-card { flex-wrap: wrap; }
+  .cart-summary { flex-direction: column; text-align: center; }
+}

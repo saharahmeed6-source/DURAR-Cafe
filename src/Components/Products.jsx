@@ -1,61 +1,47 @@
 import { useState, useEffect } from "react";
+import { api, formatPrice } from "../api";
 import "./Products.css";
 
-function Products({
-  onAddToCart,
-  favorites = [],
-  onToggleFavorite,
-}) {
+function Products({ onAddToCart, favorites = [], onToggleFavorite }) {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("الكل");
   const [searchText, setSearchText] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost/durar-api/products.php")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to load products");
-        }
-        return response.json();
+    let cancelled = false;
+    Promise.all([
+      api("products.php"),
+      api("categories.php").catch(() => ({ categories: [] })),
+    ])
+      .then(([productsData, categoriesData]) => {
+        if (cancelled) return;
+        setProducts(productsData.products || []);
+        const fromApi = (categoriesData.categories || []).map((c) => c.name);
+        const fromProducts = [
+          ...new Set((productsData.products || []).map((p) => p.category)),
+        ];
+        setCategories(fromApi.length ? fromApi : fromProducts);
       })
-      .then((data) => {
-        const formattedProducts = data.map((product) => ({
-          ...product,
-          id: Number(product.id),
-          price: Number(product.price),
-          stock: Number(product.stock),
-        }));
-
-        setProducts(formattedProducts);
-        setLoading(false);
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
       })
-      .catch((error) => {
-        console.error(error);
-        setError("تعذر تحميل المنتجات، يرجى المحاولة مرة أخرى");
-        setLoading(false);
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  const categories = [
-    "الكل",
-    "المشروبات الساخنة",
-    "قهوة التقطير",
-    "المشروبات الباردة",
-    "المعجنات",
-    "الحلويات",
-  ];
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      selectedCategory === "الكل" ||
-      product.category === selectedCategory;
-
+      selectedCategory === "الكل" || product.category === selectedCategory;
     const matchesSearch =
       product.name.includes(searchText) ||
       (product.description || "").includes(searchText);
-
     return matchesCategory && matchesSearch;
   });
 
@@ -69,13 +55,11 @@ function Products({
 
       <div className="products-controls">
         <div className="categories">
-          {categories.map((category) => (
+          {["الكل", ...categories].map((category) => (
             <button
               type="button"
               key={category}
-              className={
-                selectedCategory === category ? "selected" : ""
-              }
+              className={selectedCategory === category ? "selected" : ""}
               onClick={() => setSelectedCategory(category)}
             >
               {category}
@@ -88,69 +72,49 @@ function Products({
             type="search"
             placeholder="ابحث عن منتج..."
             value={searchText}
-            onChange={(event) =>
-              setSearchText(event.target.value)
-            }
+            onChange={(event) => setSearchText(event.target.value)}
           />
           <span>⌕</span>
         </div>
       </div>
 
-      {loading && (
-        <div className="no-products">
-          جاري تحميل المنتجات...
-        </div>
-      )}
-
-      {error && (
-        <div className="no-products">
-          {error}
-        </div>
-      )}
+      {loading && <div className="no-products">جاري تحميل المنتجات...</div>}
+      {error && <div className="no-products">{error}</div>}
 
       <div className="products-grid">
         {filteredProducts.map((product) => {
-          const isFavorite = favorites.some(
-            (item) => item.id === product.id
-          );
-
+          const isFavorite = favorites.some((item) => item.id === product.id);
+          const outOfStock = Number(product.stock) <= 0;
           return (
             <article className="product-card" key={product.id}>
               <div className="product-image">
                 <img src={product.image} alt={product.name} />
-
                 <button
                   type="button"
-                  className={`favorite-button ${
-                    isFavorite ? "favorite" : ""
-                  }`}
+                  aria-label={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
+                  className={`favorite-button ${isFavorite ? "favorite" : ""}`}
                   onClick={() => onToggleFavorite(product)}
                 >
-                  <span>
-                    {isFavorite ? "\u2665" : "\u2661"}
-                  </span>
+                  <span>{isFavorite ? "\u2665" : "\u2661"}</span>
                 </button>
               </div>
 
               <div className="product-details">
-                <span className="product-category">
-                  {product.category}
-                </span>
-
+                <span className="product-category">{product.category}</span>
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
-
+                <p className={outOfStock ? "stock-out" : "stock-in"}>
+                  {outOfStock ? "غير متوفر حالياً" : `المتوفر: ${product.stock}`}
+                </p>
                 <div className="product-footer">
-                  <strong>
-                    {product.price.toLocaleString("en-US")} ريال
-                  </strong>
-
+                  <strong>{formatPrice(product.price)}</strong>
                   <button
                     type="button"
                     className="add-button"
+                    disabled={outOfStock}
                     onClick={() => onAddToCart(product)}
                   >
-                    أضف للسلة
+                    {outOfStock ? "نفد المخزون" : "أضف للسلة"}
                     <span>🛒</span>
                   </button>
                 </div>
@@ -161,9 +125,7 @@ function Products({
       </div>
 
       {!loading && !error && filteredProducts.length === 0 && (
-        <div className="no-products">
-          لا توجد منتجات مطابقة للبحث
-        </div>
+        <div className="no-products">لا توجد منتجات مطابقة للبحث</div>
       )}
     </section>
   );

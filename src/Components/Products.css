@@ -257,3 +257,8 @@
       height: 220px;
     }
   }
+
+
+.stock-in { color: #4b7a3a; font-size: 13px; font-weight: 700; }
+.stock-out { color: #6c2c2f; font-size: 13px; font-weight: 800; }
+.add-button:disabled { opacity: 0.55; cursor: not-allowed; }

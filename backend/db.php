@@ -1,16 +1,24 @@
 <?php
+// إعدادات الاتصال بقاعدة البيانات.
+// القيم الافتراضية مناسبة لـ XAMPP المحلي (المستخدم root وبدون كلمة مرور).
+// يمكن تجاوزها بمتغيرات بيئة عند الحاجة دون تعديل الكود.
+$dbHost = getenv('DB_HOST') ?: 'localhost';
+$dbUser = getenv('DB_USER') ?: 'root';
+$dbPassword = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '';
+$dbName = getenv('DB_NAME') ?: 'durar_cafe';
+$dbPort = (int) (getenv('DB_PORT') ?: 3306);
 
-$host = "localhost";
-$user = "root";
-$password = "YOUR_PASSWORD";
-$database = "durar_cafe";
+mysqli_report(MYSQLI_REPORT_OFF);
+$conn = @new mysqli($dbHost, $dbUser, $dbPassword, $dbName, $dbPort);
 
-$conn = new mysqli($host, $user, $password, $database);
-
-if ($conn->connect_error) {
-    die("Database connection failed");
+if ($conn->connect_errno) {
+    http_response_code(500);
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode([
+        'success' => false,
+        'message' => 'تعذر الاتصال بقاعدة البيانات. تأكد من تشغيل MySQL واستيراد ملف SQL.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
-$conn->set_charset("utf8mb4");
-
-?>
+$conn->set_charset('utf8mb4');
