@@ -1,85 +1,50 @@
 <?php
+require_once __DIR__ . '/helpers.php';
+start_api();
+require_method(['PUT']);
+require_admin();
+require_once __DIR__ . '/db.php';
 
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Access-Control-Allow-Methods: PUT, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type");
-header("Content-Type: application/json; charset=UTF-8");
+function product_input(array $data, mysqli $conn): array
+{
+    $name = trim($data['name'] ?? '');
+    $description = trim($data['description'] ?? '');
+    $image = trim($data['image'] ?? '');
+    $categoryId = valid_id($data['category_id'] ?? null);
+    $price = $data['price'] ?? null;
+    $stock = filter_var($data['stock'] ?? null, FILTER_VALIDATE_INT);
 
-if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
-    http_response_code(204);
-    exit;
+    if ($name === '' || strlen($name) > 450 || !$categoryId ||
+        !is_numeric($price) || (float) $price < 0 ||
+        $stock === false || $stock < 0 || strlen($image) > 255) {
+        fail('تحقق من بيانات المنتج: الاسم والتصنيف والسعر والمخزون مطلوبة وصحيحة');
+    }
+    $check = $conn->prepare('SELECT id FROM categories WHERE id = ? LIMIT 1');
+    $check->bind_param('i', $categoryId);
+    $check->execute();
+    if (!$check->get_result()->fetch_assoc()) {
+        fail('التصنيف المختار غير موجود');
+    }
+    return [$categoryId, $name, $description, (float) $price, $image, $stock];
 }
 
-if ($_SERVER["REQUEST_METHOD"] !== "PUT") {
-    http_response_code(405);
-    exit;
+$data = json_body();
+$id = valid_id($data['id'] ?? null);
+if (!$id) {
+    fail('معرف المنتج غير صالح');
 }
-
-require_once "db.php";
-
-$data = json_decode(file_get_contents("php://input"), true);
-
-$id = filter_var($data["id"] ?? null, FILTER_VALIDATE_INT);
-$name = trim($data["name"] ?? "");
-$description = $data["description"] ?? "";
-$price = $data["price"] ?? null;
-$category = trim($data["category"] ?? "");
-$image = $data["image"] ?? "";
-$stock = filter_var($data["stock"] ?? 0, FILTER_VALIDATE_INT);
-
-if (
-    !$id ||
-    $id < 1 ||
-    $name === "" ||
-    $category === "" ||
-    !is_numeric($price) ||
-    $price < 0 ||
-    $stock === false ||
-    $stock < 0
-) {
-    http_response_code(400);
-    echo json_encode([
-        "success" => false,
-        "message" => "Invalid product data"
-    ]);
-    exit;
+$check = $conn->prepare('SELECT id FROM products WHERE id = ? LIMIT 1');
+$check->bind_param('i', $id);
+$check->execute();
+if (!$check->get_result()->fetch_assoc()) {
+    fail('المنتج غير موجود', 404);
 }
-
-$sql = "UPDATE products SET
-        name = ?,
-        description = ?,
-        price = ?,
-        category = ?,
-        image = ?,
-        stock = ?
-        WHERE id = ?";
-
-$stmt = $conn->prepare($sql);
-
-$stmt->bind_param(
-    "ssdssii",
-    $name,
-    $description,
-    $price,
-    $category,
-    $image,
-    $stock,
-    $id
+[$categoryId, $name, $description, $price, $image, $stock] = product_input($data, $conn);
+$stmt = $conn->prepare(
+    'UPDATE products SET category_id = ?, name = ?, description = ?, price = ?, image = ?, stock = ? WHERE id = ?'
 );
-
-if ($stmt->execute()) {
-    echo json_encode([
-        "success" => true,
-        "message" => "Update executed successfully",
-        "affected_rows" => $stmt->affected_rows
-    ]);
-} else {
-    http_response_code(500);
-    echo json_encode([
-        "success" => false,
-        "message" => "Failed to update product"
-    ]);
+$stmt->bind_param('issdsii', $categoryId, $name, $description, $price, $image, $stock, $id);
+if (!$stmt->execute()) {
+    fail('تعذر تعديل المنتج', 500);
 }
-
-$stmt->close();
-$conn->close();
+respond(['success' => true, 'message' => 'تم تعديل المنتج']);

@@ -1,20 +1,21 @@
 <?php
+require_once __DIR__ . '/helpers.php';
+start_api();
+require_method(['GET']);
+require_once __DIR__ . '/db.php';
 
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Content-Type: application/json; charset=UTF-8");
-
-require_once "db.php";
-
-$sql = "SELECT * FROM products";
+$sql = "SELECT p.id, p.category_id, c.name AS category, p.name, p.description,
+               p.price, p.image, p.stock
+        FROM products p
+        JOIN categories c ON c.id = p.category_id
+        ORDER BY p.id ASC";
 $result = $conn->query($sql);
-
 $products = [];
-
 while ($row = $result->fetch_assoc()) {
+    $row['id'] = (int) $row['id'];
+    $row['category_id'] = (int) $row['category_id'];
+    $row['price'] = (float) $row['price'];
+    $row['stock'] = (int) $row['stock'];
     $products[] = $row;
 }
-
-echo json_encode($products, JSON_UNESCAPED_UNICODE);
-
-$conn->close();
-?>
+respond(['success' => true, 'products' => $products]);
